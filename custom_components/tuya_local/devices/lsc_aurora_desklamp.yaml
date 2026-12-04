@@ -1,0 +1,156 @@
+name: Aurora desk lamp
+products:
+  - id: qjfe3uha8xfvn99b
+    manufacturer: LSC Smart Connect
+    model: Aurora desk lamp
+entities:
+  - entity: light
+    name: Downlight
+    dps:
+      - id: 103
+        type: boolean
+        name: switch
+      - id: 22
+        name: brightness
+        type: integer
+        range:
+          min: 10
+          max: 1000
+      - id: 23
+        name: color_temp
+        type: integer
+        range:
+          min: 0
+          max: 1000
+        mapping:
+          - target_range:
+              min: 2700
+              max: 6500
+  - entity: light
+    translation_key: ambient_light
+    dps:
+      - id: 102
+        type: boolean
+        name: switch
+      - id: 24
+        name: rgbhsv
+        type: hex
+        format:
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+          - name: v
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+  - entity: light
+    name: Aurora
+    icon: "mdi:creation"
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+      - id: 110
+        name: brightness
+        type: integer
+        optional: true
+        range:
+          min: 10
+          max: 1000
+      - id: 104
+        type: string
+        name: effect
+        optional: true
+        mapping:
+          - dps_val: "1"
+            value: Red
+          - dps_val: "2"
+            value: Green
+          - dps_val: "3"
+            value: Blue
+          - dps_val: "4"
+            value: Red and green
+          - dps_val: "5"
+            value: Red and blue
+          - dps_val: "6"
+            value: Green and blue
+          - dps_val: "7"
+            value: RGB 1
+          - dps_val: "8"
+            value: RGB 2
+  - entity: switch
+    name: Master power
+    icon: "mdi:power"
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
+  - entity: select
+    translation_key: scene
+    dps:
+      - id: 107
+        type: string
+        name: option
+        mapping:
+          - dps_val: "1"
+            value: Iceland blue
+          - dps_val: "2"
+            value: Sea of clouds
+          - dps_val: "3"
+            value: Firefly night
+          - dps_val: "4"
+            value: Grassland
+          - dps_val: "5"
+            value: Late autumn
+          - dps_val: "6"
+            value: Party
+  - entity: number
+    name: Scene speed
+    icon: "mdi:speedometer"
+    category: config
+    dps:
+      - id: 108
+        type: integer
+        name: value
+        range:
+          min: 1
+          max: 100
+  - entity: select
+    name: Music mode
+    icon: "mdi:music"
+    dps:
+      - id: 105
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: "AQAyMjIyMjI="
+            value: "Off"
+          - dps_val: "AQEyMjIyMjI="
+            value: Rock
+          - dps_val: "AgEyMjIyMjI="
+            value: Jazz
+          - dps_val: "AwEyMjIyMjI="
+            value: Classical
+          - dps_val: "BAEyMjIyMjI="
+            value: Roll
+          - dps_val: "BQEyMjIyMjI="
+            value: Energy
+  - entity: time
+    translation_key: timer
+    category: config
+    dps:
+      - id: 26
+        type: integer
+        name: second
+        range:
+          min: 0
+          max: 86399
